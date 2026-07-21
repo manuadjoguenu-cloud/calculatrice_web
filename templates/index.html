@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EmmaDjog_Calc</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+<body>
+    <div class="head">
+        <h2><span>Calc</span>EmmaDjog</h2>
+    </div>
+    <marquee behavior="alternate" direction="left">Bienvenue sur la calculatrice mobile d'EmmaDjog</marquee>
+
+    <div class="calculatrice">
+        <legend>Calculatrice</legend>
+
+        <label for="nbr1">Nombre 1</label>
+        <input type="number" id="nbr1" name="nbr1">
+
+        <label for="nbr2">Nombre 2</label>
+        <input type="number" id="nbr2" name="nbr2">
+
+        <label for="operation">Opération</label>
+        <select id="operation" name="operation">
+            <option value="addition">Addition</option>
+            <option value="soustraction">Soustraction</option>
+            <option value="multiplication">Multiplication</option>
+            <option value="division">Division</option>
+        </select>
+
+        <button onclick="calculer()">Calculer</button>
+        <button onclick="reinitialiser()">Réinitialiser</button>
+
+        <div id="resultat">
+            <p id="resultat-texte">Résultat:</p>
+        </div>
+        
+    </div>
+
+    <script>
+        async function calculer() {
+            const nbr1 = document.getElementById("nbr1").value;
+            const nbr2 = document.getElementById("nbr2").value;
+            const operation = document.getElementById("operation").value;
+
+            const reponse = await fetch("/calculer", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ nbr1: nbr1, nbr2: nbr2, operation: operation })
+            });
+
+            const data = await reponse.json();
+            document.getElementById("resultat-texte").innerText = "Résultat: " + data.resultat;
+        }
+
+        function reinitialiser() {
+            document.getElementById("nbr1").value = "";
+            document.getElementById("nbr2").value = "";
+            document.getElementById("operation").selectedIndex = 0;
+            document.getElementById("resultat-texte").innerText = "Résultat: —";
+            document.getElementById("nbr1").focus();
+
+        }
+            
+    </script>
+</body>
+</html>
